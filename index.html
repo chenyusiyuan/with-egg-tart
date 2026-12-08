@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>把你记在日常里 · 陈e & 蛋挞（竖版恋爱论文）</title>
+  <meta name="description" content="陈e & 蛋挞 · 从相识 75 天到热恋 20 天的 41,397 条聊天记录恋爱数据论文" />
+  <meta property="og:title" content="把你记在日常里 · 陈e & 蛋挞" />
+  <meta property="og:description" content="从相识 75 天到热恋 20 天的 41,397 条聊天记录可视化报告" />
+  <style>
+    /* Preflight Reset */
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    body { margin: 0; padding: 0; font-size: 14px; background-color: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3, p { margin: 0; }
+    button { font-family: inherit; font-size: 100%; color: inherit; background: transparent; cursor: pointer; padding: 0; }
+    svg { display: block; max-width: 100%; height: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; background: rgba(120,113,103,0.1); padding: 1px 4px; border-radius: 4px; }
+
+    /* Warm Paper Editorial Palette */
+    :root {
+      --background: #F6F2EB;
+      --card: #FFFDF9;
+      --border: #E8E0D4;
+      --foreground: #2A2420;
+      --muted-foreground: #7B7167;
+    }
+
+    /* Hide scrollbar on top slide strip */
+    #slide-strip { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+    #slide-strip::-webkit-scrollbar { display: none; }
+
+    /* Complete utility classes used in HTML & JS templates */
+    .antialiased { -webkit-font-smoothing: antialiased; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .z-40 { z-index: 40; }
+    .backdrop-blur { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--background\)\]\/95 { background-color: rgba(246, 242, 235, 0.94); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--border\)\] { background-color: var(--border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-l { border-left-width: 1px; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-x-3\.5 { column-gap: 0.875rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    .max-w-\[440px\] { max-width: 440px; }
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-10 { width: 2.5rem; }
+    .w-24 { width: 6rem; }
+    .w-32 { width: 8rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-24 { height: 6rem; }
+    .h-full { height: 100%; }
+
+    .m-0 { margin: 0; }
+    .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mr-1\.5 { margin-right: 0.375rem; }
+    .ml-2 { margin-left: 0.5rem; }
+
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-24 { padding-bottom: 6rem; }
+    .pl-2\.5 { padding-left: 0.625rem; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
+    .text-\[13px\] { font-size: 13px; line-height: 1.35; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-\[28px\] { font-size: 28px; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .leading-\[1\.3\] { line-height: 1.3; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+
+    .rounded-sm { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+
+    #bottom-pager { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .serif {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    }
+    .num-serif {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .rose-text { color: #C86D80; }
+    .blue-text { color: #5B7B9A; }
+    .gold-text { color: #C48F44; }
+    .rose-bg { background-color: #C86D80; }
+    .blue-bg { background-color: #5B7B9A; }
+    .gold-bg { background-color: #C48F44; }
+    .rose-soft { background-color: rgba(200, 109, 128, 0.11); }
+    .blue-soft { background-color: rgba(91, 123, 154, 0.11); }
+    .gold-soft { background-color: rgba(196, 143, 68, 0.13); }
+
+    /* Portrait 3:4 Editorial Slide Card */
+    .slide-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px 20px;
+      min-height: 556px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .slide-caption {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted-foreground);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pill-btn {
+      transition: all 0.16s ease;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--muted-foreground);
+    }
+    .pill-btn.active {
+      background-color: rgba(200, 109, 128, 0.15);
+      border-color: rgba(200, 109, 128, 0.5);
+      color: #C86D80;
+      font-weight: 600;
+    }
+    .dot-btn {
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .dot-btn.active {
+      background-color: #C86D80;
+      color: #ffffff;
+      border-color: #C86D80;
+    }
+    .heat-cell {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+    .heat-cell:hover {
+      opacity: 0.82;
+      stroke: var(--foreground);
+      stroke-width: 1.4;
+    }
+    .word-chip {
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .word-chip:hover { transform: scale(1.08); }
+    #tooltip {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 240px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="tooltip"></div>
+
+  <!-- Compact Mobile Top Controller -->
+  <header class="sticky top-0 z-40 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-[440px] mx-auto px-3 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="serif font-semibold truncate">陈e &amp; 蛋挞</span>
+          <span id="page-indicator" class="tabular text-[var(--muted-foreground)]">00 / 18</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="mode-deck" class="pill-btn active px-2.5 py-1 rounded-full text-xs">逐页翻看</button>
+          <button id="mode-scroll" class="pill-btn px-2.5 py-1 rounded-full text-xs">全套竖览</button>
+        </div>
+      </div>
+      <!-- Scrollable slide number strip -->
+      <div id="slide-strip" class="flex items-center gap-1 overflow-x-auto whitespace-nowrap pb-0.5 text-xs"></div>
+    </div>
+  </header>
+
+  <!-- Main Portrait 440px Phone Column -->
+  <main class="max-w-[440px] mx-auto px-3 pt-4 pb-24 space-y-5" id="deck-container">
+
+    <!-- ==================== P00: COVER ==================== -->
+    <section class="slide-card" data-slide="0" data-label="封面">
+      <div class="slide-header">
+        <span class="serif tracking-widest">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-5 my-auto py-2">
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="px-2.5 py-1 rounded-full rose-soft rose-text font-medium">相识 75 天</span>
+          <span class="px-2.5 py-1 rounded-full gold-soft gold-text font-medium">在一起 20 天</span>
+          <span class="px-2.5 py-1 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">2026.09.25 – 12.08</span>
+        </div>
+
+        <div class="space-y-2.5">
+          <h1 class="serif text-[28px] font-semibold leading-[1.3] tracking-tight">
+            把和蛋挞的<br />
+            <span class="rose-text">41,397</span> 条聊天记录<br />
+            写成一篇恋爱论文
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            没有参考文献，每一条消息、每一通凌晨电话、每一次“你想吃什么我给你点”，都是你们从相识到热恋 20 天的原始资料。
+          </p>
+        </div>
+
+        <!-- Mini 4-KPI Preview -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-xl font-semibold">135,266</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">总文字数（含引用）</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-xl font-semibold rose-text">21.6 <span class="text-xs font-normal">小时</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">语音 + 电话声音陪伴</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-xl font-semibold blue-text">67 <span class="text-xs font-normal">天</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">10.03 起连续未断联</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-xl font-semibold gold-text">47 <span class="text-xs font-normal">天</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">有“给你点”外卖投喂</div>
+          </div>
+        </div>
+
+        <!-- Legend & Contents hint -->
+        <div class="flex items-center justify-between pt-2 text-xs text-[var(--muted-foreground)]">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full blue-bg"></span>陈e</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full rose-bg"></span>蛋挞</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full gold-bg"></span>11.18</span>
+          </div>
+          <span>共 18 图 · 左滑或点下一页</span>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Cover</strong> 收录本机完整解密校验样本（41,397 条记录，含 12,401 条语音时长、12 条通话记录、497 条微信已转文字语音、1,449 张图片元数据、16 笔去重转账与 35 条足迹定位）。
+      </div>
+    </section>
+
+    <!-- ==================== P01: 75-DAY CALENDAR ==================== -->
+    <section class="slide-card" data-slide="1" data-label="01 日历">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">01</span>
+            <h2 class="serif text-xl font-semibold">我们的 75 天，一格是一天</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">从 9 月 25 日初识到 12 月 8 日满 20 天，10 月 3 日起连聊 67 天没断过。</p>
+        </div>
+
+        <!-- Compact 3x2 KPIs -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 px-1">
+            <div class="num-serif text-base font-semibold">41,397</div>
+            <div class="text-xs text-[var(--muted-foreground)]">总消息</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 px-1">
+            <div class="num-serif text-base font-semibold rose-text">72 / 75</div>
+            <div class="text-xs text-[var(--muted-foreground)]">活跃天数</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 px-1">
+            <div class="num-serif text-base font-semibold gold-text">1,243</div>
+            <div class="text-xs text-[var(--muted-foreground)]">单日最高</div>
+          </div>
+        </div>
+
+        <!-- Portrait Vertical Calendar (7 columns = Mon..Sun, 12 rows = weeks!) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>点击或悬停任意一天看明细</span>
+            <div class="flex items-center gap-1">
+              <span>少</span>
+              <span class="w-2.5 h-2.5 rounded-sm border border-[var(--border)]" style="background:rgba(148,163,184,0.14)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background:rgba(200,109,128,0.26)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background:rgba(200,109,128,0.52)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background:rgba(200,109,128,0.78)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background:rgba(164,58,84,0.96)"></span>
+              <span>多</span>
+            </div>
+          </div>
+          <div id="p01-calendar"></div>
+          <div id="p01-day-readout" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[var(--muted-foreground)]">
+            金框标出：09.25 相识 · 10.14 峰值 1,243 · 11.18 在一起 · 12.01 最长通话 · 12.08 满 20 天
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 1</strong> 仅 9/27、9/28、10/02 三天无本机消息。11/21（129 条）与 11/29（77 条）色块变浅，是因为那天你们在线下见面——手机安静下来，是因为人就在身边。
+      </div>
+    </section>
+
+    <!-- ==================== P02: 4-ACT CURVE ==================== -->
+    <section class="slide-card" data-slide="2" data-label="02 四幕曲线">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="serif rose-text text-xl font-semibold">02</span>
+              <h2 class="serif text-xl font-semibold">关系发展的四幕曲线</h2>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">从初次试探到满 20 天，每一幕都有清晰的心跳节拍。</p>
+          </div>
+        </div>
+
+        <!-- Metric switcher -->
+        <div class="flex gap-1.5 text-xs">
+          <button data-dm="total" class="dm-btn pill-btn active px-2.5 py-1 rounded-full">每日消息</button>
+          <button data-dm="voice" class="dm-btn pill-btn px-2.5 py-1 rounded-full">每日语音(分)</button>
+          <button data-dm="sweet" class="dm-btn pill-btn px-2.5 py-1 rounded-full">每日甜词</button>
+        </div>
+
+        <div id="p02-chart"></div>
+
+        <!-- 4 Clean Act Summary Strips -->
+        <div class="space-y-2 text-xs">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 flex justify-between items-center gap-2">
+            <div><span class="rose-text font-semibold mr-1.5">第一幕</span><strong class="serif">初遇破冰</strong> <span class="text-[var(--muted-foreground)]">09.25–10.02</span></div>
+            <span class="tabular text-[var(--muted-foreground)]">136/天 · 544 vs 545</span>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 flex justify-between items-center gap-2">
+            <div><span class="rose-text font-semibold mr-1.5">第二幕</span><strong class="serif">同频升温</strong> <span class="text-[var(--muted-foreground)]">10.03–10.24</span></div>
+            <span class="tabular text-[var(--muted-foreground)]">579/天 · 10.14 峰值</span>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 flex justify-between items-center gap-2">
+            <div><span class="rose-text font-semibold mr-1.5">第三幕</span><strong class="serif">暗涌试探</strong> <span class="text-[var(--muted-foreground)]">10.25–11.17</span></div>
+            <span class="tabular text-[var(--muted-foreground)]">522/天 · 蛋挞反超开聊</span>
+          </div>
+          <div class="rounded-lg border px-3 py-2 flex justify-between items-center gap-2" style="border-color:rgba(196,143,68,0.5);background:rgba(196,143,68,0.08)">
+            <div><span class="gold-text font-semibold mr-1.5">第四幕</span><strong class="serif">官宣热恋 20 天</strong> <span class="text-[var(--muted-foreground)]">11.18–12.08</span></div>
+            <span class="tabular gold-text font-semibold">732/天 · 9通深夜电话</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 2</strong> 蓝柱代表陈e，粉柱代表蛋挞，金色虚线标出 11 月 18 日。切换到「每日甜词」时，可以一眼看见 11.18 之后骤然拔地而起的热恋陡坡。
+      </div>
+    </section>
+
+    <!-- ==================== P03: MILESTONES PART 1 ==================== -->
+    <section class="slide-card" data-slide="3" data-label="03 时刻(上)">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">03</span>
+            <h2 class="serif text-xl font-semibold">重要时刻（上）：相识与靠近</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">09.25 – 11.17 · 五十四天里，一点一点走到彼此面前。</p>
+        </div>
+
+        <div id="p03-timeline" class="space-y-2.5"></div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 3</strong> 节点之间留着相同的距离，日子里的心动却一直在加速。10/03–10/13 连续十一天，两人发出的消息条数不多不少，正好是 <strong>2,923 vs 2,923</strong>。
+      </div>
+    </section>
+
+    <!-- ==================== P04: MILESTONES PART 2 ==================== -->
+    <section class="slide-card" data-slide="4" data-label="04 时刻(下)">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif gold-text text-xl font-semibold">04</span>
+            <h2 class="serif text-xl font-semibold">重要时刻（下）：告白与 20 天</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">11.18 – 12.08 · “无法低调了，现在最高调之人就是我。”</p>
+        </div>
+
+        <div id="p04-timeline" class="space-y-2.5"></div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 4</strong> 从 11 月 18 日晚在信长焼き鸟屋相见、捧花与喜极而泣，到 12 月 8 日刚好满 20 天——短短三周里，你们写下了 14,637 条只属于恋人的日常。
+      </div>
+    </section>
+
+    <!-- ==================== P05: BEFORE VS AFTER 11.18 ==================== -->
+    <section class="slide-card" data-slide="5" data-label="05 前后对比">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">05</span>
+            <h2 class="serif text-xl font-semibold">在一起前 vs 在一起后</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">以 11 月 18 日 20:00 为界：前 55 天铺垫，后 20 天全面升温。</p>
+        </div>
+
+        <div id="p05-compare" class="space-y-2.5"></div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 5</strong> 恋爱不是让热情归于平淡，至少在这前 20 天里，所有指标都在反方向狂飙：消息更密、称呼更甜、回复更快、电话更长。
+      </div>
+    </section>
+
+    <!-- ==================== P06: DAILY SHARING MODES ==================== -->
+    <section class="slide-card" data-slide="6" data-label="06 分享方式">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">06</span>
+            <h2 class="serif text-xl font-semibold">我们用不同方式分享日常</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">每条图片、语音与视频后面，都藏着一句“想给你看”。</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-2xl font-semibold rose-text">71 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 72天</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">双方互相发过语音、图片或视频的日子</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-2xl font-semibold">14<span class="text-sm">h</span>05<span class="text-sm">m</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">12,401 条语音精确累计（0 条未知）</div>
+          </div>
+        </div>
+
+        <div id="p06-bars"></div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-lg blue-soft p-2.5">
+            <div class="blue-text font-semibold">陈e · 语音派</div>
+            <div class="tabular mt-0.5">语音 8h31m · 均长 4.1s</div>
+            <div class="text-[var(--muted-foreground)]">文字 57,757 字</div>
+          </div>
+          <div class="rounded-lg rose-soft p-2.5">
+            <div class="rose-text font-semibold">蛋挞 · 文字与种草派</div>
+            <div class="tabular mt-0.5">语音 5h33m · 均长 4.0s</div>
+            <div class="text-[var(--muted-foreground)]">文字 77,509 字</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 6</strong> 语音时长严格按 <code>voiceDetails.durationMilliseconds</code> 整数毫秒求和（50,730,920 ms）。两个人语音均长只差 0.1 秒，聊天节奏天生合拍。
+      </div>
+    </section>
+
+    <!-- ==================== P07: IMAGES & STOLEN STICKERS ==================== -->
+    <section class="slide-card" data-slide="7" data-label="07 图片与斗图">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">07</span>
+            <h2 class="serif text-xl font-semibold">1,449 张照片与 66 个互偷表情包</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">相识第一晚说“一个个去偷”，后来真的有 66 个表情包成了双人共用。</p>
+        </div>
+
+        <!-- Photo stats -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2.5">
+          <div class="flex items-baseline justify-between">
+            <span class="serif text-sm font-semibold">图片分享画像（1,449 张）</span>
+            <span class="text-xs tabular text-[var(--muted-foreground)]">陈e 906 · 蛋挞 543</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-[var(--border)]">
+            <div style="width:62.5%;background:#5B7B9A"></div>
+            <div style="width:37.5%;background:#C86D80"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] py-2">
+              <div class="num-serif text-base font-semibold">81.8%</div>
+              <div class="text-[var(--muted-foreground)]">竖屏/手机拍</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] py-2">
+              <div class="num-serif text-base font-semibold blue-text">123 张</div>
+              <div class="text-[var(--muted-foreground)]">高清原图</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] py-2">
+              <div class="num-serif text-base font-semibold rose-text">55 张</div>
+              <div class="text-[var(--muted-foreground)]">11.19 峰值</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peak photo days mini bars -->
+        <div class="space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">最爱晒图的 5 个日子</div>
+          <div id="p07-photo-days" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Sticker theft stats -->
+        <div class="rounded-xl border p-3.5 space-y-2" style="border-color:rgba(200,109,128,0.4);background:rgba(200,109,128,0.06)">
+          <div class="flex items-baseline justify-between">
+            <span class="serif text-sm font-semibold">表情包“互偷”实录</span>
+            <span class="text-xs tabular rose-text font-semibold">共发 3,743 次</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs tabular">
+            <div><div class="text-[var(--muted-foreground)]">去重总数</div><div class="font-semibold text-sm">252 个</div></div>
+            <div><div class="text-[var(--muted-foreground)]">双人共用</div><div class="font-semibold text-sm rose-text">66 个</div></div>
+            <div><div class="text-[var(--muted-foreground)]">头号热梗</div><div class="font-semibold text-sm gold-text">连发 214 次</div></div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">蛋挞库存更丰（190 个 vs 陈e 128 个），但陈e 更爱反复刷真爱表情（单图最高连发 181 次）。</div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 7</strong> 图片维度取自数据库 XML 元数据（尺寸方向、高清标记与日频）；本机缓存的 3,033 个图片文件为新版微信 V2 加密格式，本次未破坏性解码原图像素。
+      </div>
+    </section>
+
+    <!-- ==================== P08: VOICE TRANSCRIPTS GEMS ==================== -->
+    <section class="slide-card" data-slide="8" data-label="08 语音转文字">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">08</span>
+            <h2 class="serif text-xl font-semibold">藏在语音转文字里的温柔</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">在工位不方便听语音时转成的 497 条文字里，藏着好多没写在打字框里的告白。</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-xl font-semibold rose-text">497 条</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">已读出的微信自带转文字（11,063 字 · 蛋挞 488 条）</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="num-serif text-xl font-semibold gold-text">32.9 秒</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">全期最长单条语音（11.20 00:16 蛋挞发出）</div>
+          </div>
+        </div>
+
+        <!-- 5 Real Voice Transcript Gems -->
+        <div class="space-y-2">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1">
+            <div class="flex justify-between text-[var(--muted-foreground)]"><span class="rose-text font-medium">蛋挞 · 语音转文字</span><span class="tabular">10.12 22:05</span></div>
+            <div class="serif text-sm leading-relaxed">“我想吃那个茶百道的固体杨枝甘露，就是跟甜品似的。”</div>
+            <div class="text-[var(--muted-foreground)]">→ 34 分钟后，陈e 的美团外卖订单就已经在路上了。</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1">
+            <div class="flex justify-between text-[var(--muted-foreground)]"><span class="rose-text font-medium">蛋挞 · 语音转文字</span><span class="tabular">10.14 21:45</span></div>
+            <div class="serif text-sm leading-relaxed">“Let's go, let's go. 这个项目我完全喜欢。”</div>
+            <div class="text-[var(--muted-foreground)]">→ 嘴巴比键盘更早被陈e 的口头禅传染。</div>
+          </div>
+          <div class="rounded-xl border p-3 text-xs space-y-1" style="border-color:rgba(200,109,128,0.45);background:rgba(200,109,128,0.07)">
+            <div class="flex justify-between text-[var(--muted-foreground)]"><span class="rose-text font-semibold">蛋挞 · 语音转文字</span><span class="tabular">11.24 19:51 &amp; 19:54</span></div>
+            <div class="serif text-sm font-semibold leading-relaxed">“爱你。” / “爱你爱得很透明，像是我。”</div>
+            <div class="text-[var(--muted-foreground)]">→ 12.07 19:41 语音里又悄悄说了一次“爱你”。</div>
+          </div>
+          <div class="rounded-xl border p-3 text-xs space-y-1" style="border-color:rgba(196,143,68,0.45);background:rgba(196,143,68,0.07)">
+            <div class="flex justify-between text-[var(--muted-foreground)]"><span class="gold-text font-semibold">蛋挞 · 语音转文字</span><span class="tabular">12.04 01:18</span></div>
+            <div class="serif text-sm font-semibold leading-relaxed">“宝宝，我们这把赢喽，我刚刚打了 400 分。”</div>
+            <div class="text-[var(--muted-foreground)]">→ 难怪打字里少见她喊“宝宝”，原来开心时都直接喊进语音里了！</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 8</strong> 直接从 <code>message_0.db</code> 的 <code>packed_info_data</code> 提取了 497 条微信已转文字缓存。其余语音原文件存放在 271 MB 的 <code>media_0.db</code> 中（密钥已获取），后续如需对指定日期批量做本地语音转写可随时扩展。
+      </div>
+    </section>
+
+    <!-- ==================== P09: NICKNAMES EVOLUTION ==================== -->
+    <section class="slide-card" data-slide="9" data-label="09 称呼演变">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">09</span>
+            <h2 class="serif text-xl font-semibold">同一个人，越来越亲昵的叫法</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">11.18 下午还假装把“宝子”打错成“宝宝”，三周后每千条文字里 43 条都在叫“宝宝”。</p>
+        </div>
+
+        <div id="p09-nicknames"></div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5">
+            <div class="text-[var(--muted-foreground)]">“宝宝”总计</div>
+            <div class="num-serif text-lg font-semibold gold-text">287 条</div>
+            <div class="text-[var(--muted-foreground)]">陈e 271 · 蛋挞 16 (+语音)</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5">
+            <div class="text-[var(--muted-foreground)]">“宝贝 / 亲亲”</div>
+            <div class="num-serif text-lg font-semibold rose-text">30 / 6 条</div>
+            <div class="text-[var(--muted-foreground)]">全在 11.23 集中解锁</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 9</strong> 纵轴为每周每 1,000 条有效文字消息的出现率。11.18 之后，“宝宝”从几乎为零连跳四级：<code>7.3‰ → 28.1‰ → 35.9‰ → 43.2‰</code>；读到熟悉的称呼，就像又听见你叫我。
+      </div>
+    </section>
+
+    <!-- ==================== P10: CATCHPHRASE SMALL MULTIPLES ==================== -->
+    <section class="slide-card" data-slide="10" data-label="10 语言指纹">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">10</span>
+            <h2 class="serif text-xl font-semibold">有些话，一看就知道是谁说的</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">各有各的语言指纹，却在“完全xxx”上被彼此彻底传染（278 vs 284）。</p>
+        </div>
+
+        <div id="p10-multiples" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 10</strong> 独立纵轴展示每周每千条有效文字消息出现率（蓝实线：陈e，粉虚线：蛋挞，金虚线：11.18）。十月中旬 10.12 周，两人的“完全xxx”同步冲上 <strong>74.1‰ / 80.2‰</strong> 的奇观峰值。
+      </div>
+    </section>
+
+    <!-- ==================== P11: PRIVATE DICTIONARY ==================== -->
+    <section class="slide-card" data-slide="11" data-label="11 私人词典">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">11</span>
+            <h2 class="serif text-xl font-semibold">我们的私人词典</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">六个最具代表性的词，拼出一个直球兜底、一个鲜活爱笑的互补日常。</p>
+        </div>
+
+        <div id="p11-dict" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 11</strong> 统计含该词的有效文字/引用条数。笑声里藏着最可爱的反差：陈e 习惯发 4–5 个“哈”（最长 25 个），蛋挞动辄 7–10 个“哈”（11.06 创下连续 55 个“哈”纪录），两人合起来笑了 <strong>12,468 个“哈”</strong>。
+      </div>
+    </section>
+
+    <!-- ==================== P12: FIRST/LAST & INITIATIONS ==================== -->
+    <section class="slide-card" data-slide="12" data-label="12 谁先开口">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">12</span>
+            <h2 class="serif text-xl font-semibold">一天的首末，聊天的开头</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">陈e 承包了更多早晚问候，但告白前三周，蛋挞主动开聊连续反超。</p>
+        </div>
+
+        <!-- Two Donuts -->
+        <div id="p12-donuts" class="grid grid-cols-2 gap-2.5"></div>
+
+        <!-- Weekly session initiation curve -->
+        <div class="space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">每周聊天段（间隔 &gt;5 分钟）由谁开启 · 共 2,102 段</div>
+          <div id="p12-sessions"></div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 12</strong> 长时间沉默（≥3 小时）后的破冰几乎完全对等（<strong>陈e 56 次 vs 蛋挞 55 次</strong>）。而 11.02–11.16 连续三周蛋挞主动开启对话段的反超（<code>98:78 → 112:100 → 97:65</code>），是藏在数据里最动人的双向奔赴。
+      </div>
+    </section>
+
+    <!-- ==================== P13: 24H RHYTHM & MIDNIGHT CALLS ==================== -->
+    <section class="slide-card" data-slide="13" data-label="13 作息与电话">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">13</span>
+            <h2 class="serif text-xl font-semibold">24 小时作息与凌晨的电话</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">下午 5 点摸鱼热聊，凌晨 1 点把说不完的话留给电话慢慢说。</p>
+        </div>
+
+        <!-- 24H Compact Dual Peak -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span>24 小时节律（双峰：17h / 22h–01h）</span>
+            <span class="rose-text tabular">深夜占 27.4%</span>
+          </div>
+          <div id="p13-hourly"></div>
+        </div>
+
+        <!-- 11 Calls Growth Chart -->
+        <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+          <div class="flex items-baseline justify-between text-xs">
+            <span class="font-medium">11 通接通电话 · 累计 <strong class="rose-text">07:30:57</strong></span>
+            <span class="gold-text font-medium">最长 12.01 · 1:31:36</span>
+          </div>
+          <div id="p13-calls"></div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 13</strong> 在一起前 55 天仅通话 2 分 15 秒；在一起后 20 天连打 9 通午夜电话，12/01–12/03 连续三晚均超 84 分钟（另有 12/05 一通已取消）。媒介从语音条正式升级为“凌晨一点半电台”。
+      </div>
+    </section>
+
+    <!-- ==================== P14: REPLY SPEED & RECOVERY ==================== -->
+    <section class="slide-card" data-slide="14" data-label="14 秒回与哄开心">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">14</span>
+            <h2 class="serif text-xl font-semibold">各自忙碌，也继续秒回与哄开心</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">在一起后回消息更快了；情绪低落时，中位 14.5 分钟就能重新笑出来。</p>
+        </div>
+
+        <!-- Reply speed -->
+        <div id="p14-reply" class="space-y-2"></div>
+
+        <!-- Sadness to laugh curve -->
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="flex justify-between text-xs">
+            <span class="font-medium">从“崩溃 / 好累 / 想哭”到重新笑出来</span>
+            <span class="rose-text tabular font-semibold">6h 回暖 91.5%</span>
+          </div>
+          <div id="p14-recovery"></div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 14</strong> 上图统计连续对话（间隔 ≤30 分钟）回复中位数，在一起后陈e 提速至 <strong>13 秒</strong>（1 分钟内 80.6%），蛋挞提速至 <strong>11 秒</strong>（80.4%）。下图追踪 71 次独立低落时刻（间隔 ≥3h）后首次重新出现笑声的累积占比——“没事宝宝”真的管用。
+      </div>
+    </section>
+
+    <!-- ==================== P15: TAKEOUT & FEEDING LOG ==================== -->
+    <section class="slide-card" data-slide="15" data-label="15 外卖投喂">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif gold-text text-xl font-semibold">15</span>
+            <h2 class="serif text-xl font-semibold">“你想吃什么，我给你点”</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">从相识第 8 天开始的 47 天投喂日志——“给你点奶茶我也很开心”。</p>
+        </div>
+
+        <!-- Feeding KPIs -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2">
+            <div class="num-serif text-lg font-semibold gold-text">47 天</div>
+            <div class="text-xs text-[var(--muted-foreground)]">有投喂互动</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2">
+            <div class="num-serif text-lg font-semibold blue-text">76 次</div>
+            <div class="text-xs text-[var(--muted-foreground)]">问吃啥/给你点</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2">
+            <div class="num-serif text-lg font-semibold rose-text">13 单</div>
+            <div class="text-xs text-[var(--muted-foreground)]">外卖/买药卡片</div>
+          </div>
+        </div>
+
+        <!-- Food Preference Bars -->
+        <div class="space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">高频美食宇宙（文字 + 语音转文字合并统计）</div>
+          <div id="p15-foods" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Curated Feeding Moments -->
+        <div class="space-y-1.5 pt-1 text-xs">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+            <span class="blue-text font-semibold mr-1.5">10.03</span>相识第 8 天首问：「你想吃什么 / 我给你点」；10.11 深夜 23:36 美团买药；10.30 深夜 23:35 美团跑腿急送。
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+            <span class="gold-text font-semibold mr-1.5">11.10–11</span>「给你点奶茶我也很开心」；次日蛋挞在深圳培训，立刻远程接上「回酒店给你点好吃的」。
+          </div>
+          <div class="rounded-lg border px-3 py-2" style="border-color:rgba(200,109,128,0.4);background:rgba(200,109,128,0.06)">
+            <span class="rose-text font-semibold mr-1.5">12.07</span>连发霸总整活：「请你让我帮你点一个十二层奶皮子草莓蛋糕，好吗？」——12.08 今天又在约鸡公煲。
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 15</strong> 综合文字（177 条外卖/点单讨论）、497 条语音转文字与 13 张美团/京东外卖买药跑腿小程序统计：蛋挞喊了 35 次“好饿”，陈e 问了 43 次“想吃啥”——关心从来不靠嘴说，靠骑手送达。
+      </div>
+    </section>
+
+    <!-- ==================== P16: TRANSFERS & GIFTS ==================== -->
+    <section class="slide-card" data-slide="16" data-label="16 转账拉扯">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif gold-text text-xl font-semibold">16</span>
+            <h2 class="serif text-xl font-semibold">520 与 131.4 的可爱拉扯</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">在一起前客气 AA，在一起后变成“发 520 → 心疼退回 → 换 131.40 哄着收下”。</p>
+        </div>
+
+        <!-- Transfer summary cards -->
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[var(--muted-foreground)]">陈e 发起 13 笔 + 1 红包</div>
+            <div class="num-serif text-xl font-semibold blue-text mt-0.5">¥2,675.84</div>
+            <div class="text-[var(--muted-foreground)]">实际已收（总发起 ¥4,535.89）</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[var(--muted-foreground)]">蛋挞 发起 3 笔</div>
+            <div class="num-serif text-xl font-semibold rose-text mt-0.5">¥159.00</div>
+            <div class="text-[var(--muted-foreground)]">实际已收（另有 ¥186 退还）</div>
+          </div>
+        </div>
+
+        <!-- Romantic Transfer Timeline -->
+        <div id="p16-transfers" class="space-y-2 text-xs"></div>
+
+        <div class="rounded-lg gold-soft px-3 py-2 text-xs">
+          <span class="gold-text font-semibold">额外彩蛋：</span>11.10 陈e 发了唯一一个红包「培训快乐」；11.19 确立关系刚过零点 7 分钟，又在得物 App 连发两份「送你一份小惊喜」。
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 16</strong> 按 <code>transferid</code> 去重共 16 笔转账（含 4 次已收 520.00、2 次已收 131.40、1 次 13.14、1 次未收 1,314 与 1 次被退回 520）。一个人拼命想给，一个人舍不得花，是最好的双向心疼。
+      </div>
+    </section>
+
+    <!-- ==================== P17: FOOTPRINTS & SHARE UNIVERSE ==================== -->
+    <section class="slide-card" data-slide="17" data-label="17 足迹与分享">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">17</span>
+            <h2 class="serif text-xl font-semibold">我们的城市足迹与分享宇宙</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">从寿喜烧四连选、网鱼电竞双排到练舞室，还有蛋挞发来的 163 条视频号。</p>
+        </div>
+
+        <!-- Shanghai + Shenzhen Footprint Categories (Privacy-masked, no residential addresses) -->
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="rose-text font-semibold">🍽️ 美食与约会打卡</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">
+              10.11 寿喜烧四连选（日和 / 大志 / 牛new / 满来）· <strong>11.18 信长焼き鸟屋</strong> · O'eat 首店 · 耶里夏丽 · 寿司郎 · 哥哥の深夜食堂 · <strong>12.06 新荣记预定邀请</strong>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="blue-text font-semibold">🎮 热爱与双城记忆</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">
+              4 家<strong>网鱼电竞</strong>双排打瓦（11.12 深圳出差也在打！）· 舞蹈练习室（HE / W SPACE / NOYA / 天安千树）· 11.11–12 <strong>上海⇄深圳</strong>短暂异地思念
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Sharing Comparison -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2.5">
+          <div class="flex items-baseline justify-between text-xs">
+            <span class="serif font-semibold text-sm">互相安利的分享宇宙（205 张卡片）</span>
+            <span class="text-[var(--muted-foreground)]">视频号 · B站 · 餐厅 · 音乐</span>
+          </div>
+          <div id="p17-shares" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 17</strong> 基于 35 条地理定位（已隐去住宅地址）与 205 张外链/小程序卡片整理。蛋挞承包了全部 <strong>163 条微信视频号</strong>（搞笑、恋爱、女团舞蹈、探店）和 6 条 B 站镜面扒舞；陈e 则负责餐厅团购种草、打车实时报备与游戏福利。
+      </div>
+    </section>
+
+    <!-- ==================== P18: LIFE WORD CLOUD & EPILOGUE ==================== -->
+    <section class="slide-card" data-slide="18" data-label="18 词云结语">
+      <div class="slide-header">
+        <span class="serif">把你记在日常里</span>
+        <span class="serif">陈e &amp; 蛋挞</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="serif rose-text text-xl font-semibold">18</span>
+            <h2 class="serif text-xl font-semibold">这些聊天里，有我们的生活</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">点击任意词条查看双方频次 · 字号随实际出现次数递增。</p>
+        </div>
+
+        <div id="p18-cloud" class="py-3 px-1 flex flex-wrap items-baseline justify-center gap-x-3.5 gap-y-2 leading-snug select-none"></div>
+
+        <div id="p18-inspector" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[var(--muted-foreground)] text-center">
+          点击上方任意生活词，查看陈e 与蛋挞分别说了多少次
+        </div>
+
+        <!-- Epilogue Box -->
+        <div class="rounded-xl border p-4 text-center space-y-1.5" style="border-color:rgba(196,143,68,0.45);background:rgba(196,143,68,0.07)">
+          <div class="serif text-base font-semibold">满 20 天，才刚刚写完第一章</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            “就是会在一起很久很久啊。”<br />
+            愿汤圆和蒜瓣常伴，愿每一个下班后的晚霞与凌晨的电话，都继续写进下一页。
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-caption">
+        <strong class="serif text-[var(--foreground)]">Fig. 18</strong> 词云提取自 23,103 条有效文本与引用回复。陈e &amp; 蛋挞 · 2026.09.25 – 2026.12.08 · 离线本地生成，未上传任何外部服务。
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Pager (visible in Deck mode) -->
+  <div id="bottom-pager" class="fixed bottom-0 inset-x-0 z-40 bg-[var(--background)]/95 backdrop-blur border-t border-[var(--border)]">
+    <div class="max-w-[440px] mx-auto px-3 py-2.5 flex items-center justify-between gap-3 text-xs">
+      <button id="prev-btn" class="pill-btn px-3.5 py-1.5 rounded-full font-medium">← 上一页</button>
+      <div id="pager-title" class="serif text-[var(--foreground)] truncate font-medium">封面</div>
+      <button id="next-btn" class="pill-btn active px-3.5 py-1.5 rounded-full font-medium">下一页 →</button>
+    </div>
+  </div>
+
+  <script>
+    // ======================== VERIFIED DATA ========================
+    const DAILY = [["09-25",77,24,53,1,3600,0,0,0],["09-26",6,5,1,0,0,0,0,0],["09-27",0,0,0,0,0,0,0,0],["09-28",0,0,0,0,0,0,0,0],["09-29",347,179,168,91,378100,0,2,0],["09-30",591,305,285,224,841800,0,0,0],["10-01",69,31,38,31,120300,0,0,0],["10-02",0,0,0,0,0,0,0,0],["10-03",462,231,231,122,430180,0,0,0],["10-04",563,273,289,214,930960,0,0,0],["10-05",521,260,261,140,630220,0,0,0],["10-06",703,360,342,112,520020,0,2,0],["10-07",661,295,362,178,816280,0,0,0],["10-08",351,173,177,37,191060,0,0,0],["10-09",664,348,314,63,236320,0,0,0],["10-10",510,279,231,127,474380,0,1,0],["10-11",341,176,165,103,381320,0,0,0],["10-12",548,251,296,188,671680,0,0,0],["10-13",533,277,255,78,322320,0,1,1],["10-14",1243,629,609,378,1658960,0,2,2],["10-15",831,399,428,239,865700,0,4,2],["10-16",748,393,354,217,1013700,0,0,0],["10-17",431,222,207,215,941380,0,0,0],["10-18",544,275,268,189,650180,0,1,1],["10-19",573,314,258,183,679320,0,0,0],["10-20",697,367,327,153,641840,0,0,0],["10-21",436,226,209,185,789880,0,0,0],["10-22",434,211,223,94,370640,0,0,0],["10-23",589,297,292,156,626360,0,1,0],["10-24",345,176,169,137,556280,0,0,0],["10-25",235,124,111,73,225000,30,0,0],["10-26",478,249,229,196,704680,0,1,0],["10-27",147,81,66,43,152960,105,0,0],["10-28",357,171,186,88,306880,0,0,0],["10-29",557,275,282,154,582700,0,0,0],["10-30",647,332,315,218,870160,0,0,0],["10-31",546,278,268,220,850120,0,0,0],["11-01",653,336,314,225,730100,0,2,2],["11-02",829,429,397,327,1275340,0,1,0],["11-03",505,244,260,134,524980,0,1,0],["11-04",661,334,326,268,1049460,0,2,0],["11-05",336,174,161,145,575820,0,0,0],["11-06",585,306,278,287,1319660,0,0,0],["11-07",646,358,288,232,813060,0,3,1],["11-08",574,313,260,288,1102620,0,2,1],["11-09",673,353,318,225,1032160,0,0,0],["11-10",506,262,244,143,480520,0,1,0],["11-11",498,251,247,149,644660,0,6,0],["11-12",738,348,390,197,836280,0,1,0],["11-13",502,255,247,283,1141800,0,0,0],["11-14",420,227,193,156,604300,0,1,1],["11-15",397,220,177,100,433620,0,1,0],["11-16",488,245,243,234,804740,0,0,0],["11-17",558,287,268,224,903100,0,0,0],["11-18",440,233,207,228,862380,0,3,2],["11-19",1223,673,547,617,2524300,0,7,4],["11-20",831,429,401,417,1920380,0,9,4],["11-21",129,71,58,68,249720,1229,0,0],["11-22",668,370,296,312,1414980,0,6,2],["11-23",705,390,314,76,261940,545,19,9],["11-24",1174,653,517,433,1897980,0,22,16],["11-25",564,329,234,86,327240,2557,20,18],["11-26",726,421,302,101,363300,0,19,13],["11-27",567,342,225,109,541680,3175,19,18],["11-28",653,346,305,158,719320,0,16,13],["11-29",77,47,29,23,75960,0,1,0],["11-30",1236,606,628,140,549020,48,26,20],["12-01",923,545,377,183,801000,5496,21,20],["12-02",854,453,395,158,611700,5095,14,11],["12-03",763,442,320,139,655200,5139,24,20],["12-04",1017,534,480,238,1164960,0,33,27],["12-05",683,440,238,57,212560,0,61,53],["12-06",581,302,278,224,1076220,0,13,12],["12-07",710,388,320,103,548880,0,32,28],["12-08",519,281,236,67,244700,3638,19,14]];
+
+    const HOURLY = [[0,1563,1285],[1,1487,1185],[2,291,224],[3,66,43],[4,47,16],[5,2,2],[6,12,20],[7,8,9],[8,221,212],[9,669,693],[10,528,523],[11,1160,1004],[12,917,941],[13,889,800],[14,1205,1173],[15,1422,1347],[16,1499,1445],[17,1882,1734],[18,1461,1288],[19,1228,1033],[20,1028,889],[21,1055,1003],[22,1661,1455],[23,1422,1263]];
+
+    const WEEKLY = [
+      {week:"09.21",text_me:20,text_her:17,text_all:37,sess_me:1,sess_her:2,sess_total:3,baobao:0,baobei:0,xiangni:0,xihuanni:0,wq_me:1,wq_her:0,ok_me:1,ok_her:0,woqu_me:0,woqu_her:0,xiaosi_me:1,xiaosi_her:0,letsgo_me:0,letsgo_her:0},
+      {week:"09.28",text_me:429,text_her:630,text_all:1059,sess_me:72,sess_her:47,sess_total:119,baobao:0,baobei:0,xiangni:0,xihuanni:2,wq_me:1,wq_her:3,ok_me:14,ok_her:0,woqu_me:1,woqu_her:15,xiaosi_me:2,xiaosi_her:6,letsgo_me:0,letsgo_her:0},
+      {week:"10.05",text_me:1062,text_her:1334,text_all:2396,sess_me:130,sess_her:76,sess_total:206,baobao:0,baobei:0,xiangni:2,xihuanni:0,wq_me:4,wq_her:12,ok_me:38,ok_her:4,woqu_me:2,woqu_her:17,xiaosi_me:2,xiaosi_her:8,letsgo_me:0,letsgo_her:0},
+      {week:"10.12",text_me:1228,text_her:1447,text_all:2675,sess_me:129,sess_her:100,sess_total:229,baobao:6,baobei:0,xiangni:2,xihuanni:0,wq_me:91,wq_her:116,ok_me:27,ok_her:4,woqu_me:5,woqu_her:16,xiaosi_me:3,xiaosi_her:9,letsgo_me:10,letsgo_her:5},
+      {week:"10.19",text_me:796,text_her:979,text_all:1775,sess_me:130,sess_her:93,sess_total:223,baobao:0,baobei:0,xiangni:1,xihuanni:0,wq_me:49,wq_her:41,ok_me:18,ok_her:2,woqu_me:2,woqu_her:14,xiaosi_me:6,xiaosi_her:6,letsgo_me:1,letsgo_her:0},
+      {week:"10.26",text_me:807,text_her:996,text_all:1803,sess_me:96,sess_her:79,sess_total:175,baobao:2,baobei:0,xiangni:1,xihuanni:0,wq_me:37,wq_her:29,ok_me:15,ok_her:9,woqu_me:3,woqu_her:16,xiaosi_me:1,xiaosi_her:9,letsgo_me:0,letsgo_her:1},
+      {week:"11.02",text_me:891,text_her:1060,text_all:1951,sess_me:78,sess_her:98,sess_total:176,baobao:2,baobei:0,xiangni:6,xihuanni:0,wq_me:31,wq_her:19,ok_me:19,ok_her:8,woqu_me:4,woqu_her:15,xiaosi_me:3,xiaosi_her:6,letsgo_me:16,letsgo_her:1},
+      {week:"11.09",text_me:806,text_her:1174,text_all:1980,sess_me:100,sess_her:112,sess_total:212,baobao:1,baobei:0,xiangni:9,xihuanni:0,wq_me:15,wq_her:26,ok_me:15,ok_her:9,woqu_me:3,woqu_her:13,xiaosi_me:0,xiaosi_her:8,letsgo_me:18,letsgo_her:2},
+      {week:"11.16",text_me:697,text_her:941,text_all:1638,sess_me:65,sess_her:97,sess_total:162,baobao:12,baobei:0,xiangni:6,xihuanni:6,wq_me:13,wq_her:15,ok_me:22,ok_her:9,woqu_me:3,woqu_her:17,xiaosi_me:4,xiaosi_her:12,letsgo_me:6,letsgo_her:3},
+      {week:"11.23",text_me:1611,text_her:1232,text_all:2843,sess_me:131,sess_her:114,sess_total:245,baobao:80,baobei:7,xiangni:20,xihuanni:6,wq_me:10,wq_her:10,ok_me:17,ok_her:5,woqu_me:4,woqu_her:19,xiaosi_me:5,xiaosi_her:17,letsgo_me:16,letsgo_her:1},
+      {week:"11.30",text_me:2153,text_her:1913,text_all:4066,sess_me:156,sess_her:112,sess_total:268,baobao:146,baobei:19,xiangni:18,xihuanni:14,wq_me:21,wq_her:13,ok_me:27,ok_her:14,woqu_me:9,woqu_her:34,xiaosi_me:4,xiaosi_her:16,letsgo_me:23,letsgo_her:1},
+      {week:"12.07",text_me:445,text_her:435,text_all:880,sess_me:44,sess_her:40,sess_total:84,baobao:38,baobei:4,xiangni:6,xihuanni:1,wq_me:5,wq_her:0,ok_me:3,ok_her:1,woqu_me:1,woqu_her:12,xiaosi_me:0,xiaosi_her:5,letsgo_me:7,letsgo_her:1}
+    ];
+
+    const CALLS = [
+      {d:"10.25",t:"23:33",s:30,l:"0:30",p:false},
+      {d:"10.27",t:"22:05",s:105,l:"1:45",p:false},
+      {d:"11.21",t:"00:31",s:1229,l:"20m",p:true},
+      {d:"11.23",t:"01:05",s:545,l:"9m",p:true},
+      {d:"11.25",t:"00:45",s:2557,l:"43m",p:true},
+      {d:"11.27",t:"00:44",s:3175,l:"53m",p:true},
+      {d:"11.30",t:"23:35",s:48,l:"0:48",p:true},
+      {d:"12.01",t:"01:07",s:5496,l:"92m",p:true,pk:true},
+      {d:"12.02",t:"01:29",s:5095,l:"85m",p:true},
+      {d:"12.03",t:"00:49",s:5139,l:"86m",p:true},
+      {d:"12.08",t:"01:06",s:3638,l:"61m",p:true}
+    ];
+
+    const RECOVERY = [
+      {m:0,p:0,c:0},{m:5,p:23.9,c:17},{m:10,p:39.4,c:28},{m:15,p:46.5,c:33},
+      {m:20,p:50.7,c:36},{m:30,p:54.9,c:39},{m:45,p:60.6,c:43},{m:60,p:62.0,c:44},
+      {m:90,p:70.4,c:50},{m:120,p:77.5,c:55},{m:180,p:85.9,c:61},{m:240,p:88.7,c:63},
+      {m:300,p:91.5,c:65},{m:360,p:91.5,c:65}
+    ];
+
+    const KEY_DATES = {"09-25":"相识","10-14":"峰值1,243","11-18":"在一起 ★","12-01":"最长电话","12-08":"满20天"};
+    const BLUE = "#5B7B9A", ROSE = "#C86D80", GOLD = "#C48F44";
+
+    // ======================== TOOLTIP ========================
+    const tip = document.getElementById("tooltip");
+    function showTip(e, html) {
+      tip.innerHTML = html; tip.style.opacity = "1"; moveTip(e);
+    }
+    function moveTip(e) {
+      const w = tip.offsetWidth || 200, h = tip.offsetHeight || 70;
+      let x = e.clientX + 12, y = e.clientY + 12;
+      if (x + w > window.innerWidth - 8) x = e.clientX - w - 12;
+      if (y + h > window.innerHeight - 8) y = e.clientY - h - 12;
+      tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+    }
+    function hideTip() { tip.style.opacity = "0"; }
+
+    // ======================== DECK / SCROLL MODE ========================
+    const slides = Array.from(document.querySelectorAll("section.slide-card"));
+    let mode = "deck"; // "deck" | "scroll"
+    let curSlide = 0;
+
+    const strip = document.getElementById("slide-strip");
+    strip.innerHTML = slides.map((s, i) =>
+      `<button data-i="${i}" class="dot-btn px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] ${i===0?'active':''}">${s.dataset.label}</button>`
+    ).join("");
+
+    function syncView() {
+      const pager = document.getElementById("bottom-pager");
+      document.getElementById("mode-deck").classList.toggle("active", mode === "deck");
+      document.getElementById("mode-scroll").classList.toggle("active", mode === "scroll");
+
+      if (mode === "deck") {
+        pager.style.display = "";
+        slides.forEach((s, i) => { s.style.display = i === curSlide ? "flex" : "none"; });
+        document.getElementById("page-indicator").textContent = `${String(curSlide).padStart(2,"0")} / ${slides.length - 1}`;
+        document.getElementById("pager-title").textContent = slides[curSlide].dataset.label;
+        document.getElementById("prev-btn").style.opacity = curSlide === 0 ? "0.4" : "1";
+        document.getElementById("next-btn").style.opacity = curSlide === slides.length - 1 ? "0.4" : "1";
+      } else {
+        pager.style.display = "none";
+        slides.forEach(s => { s.style.display = "flex"; });
+        document.getElementById("page-indicator").textContent = `全 19 页`;
+      }
+
+      strip.querySelectorAll("button").forEach((b, i) => {
+        b.classList.toggle("active", mode === "deck" && i === curSlide);
+      });
+      const activeDot = strip.querySelector(`button[data-i="${curSlide}"]`);
+      if (activeDot && mode === "deck") activeDot.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function goTo(i) {
+      curSlide = Math.max(0, Math.min(slides.length - 1, i));
+      if (mode === "scroll") {
+        slides[curSlide].scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        syncView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    strip.querySelectorAll("button").forEach(b => b.addEventListener("click", () => goTo(+b.dataset.i)));
+    document.getElementById("mode-deck").addEventListener("click", () => { mode = "deck"; syncView(); window.scrollTo({top:0}); });
+    document.getElementById("mode-scroll").addEventListener("click", () => { mode = "scroll"; syncView(); });
+    document.getElementById("prev-btn").addEventListener("click", () => goTo(curSlide - 1));
+    document.getElementById("next-btn").addEventListener("click", () => goTo(curSlide + 1));
+    window.addEventListener("keydown", e => {
+      if (mode !== "deck") return;
+      if (e.key === "ArrowRight") goTo(curSlide + 1);
+      if (e.key === "ArrowLeft") goTo(curSlide - 1);
+    });
+    // Touch swipe for mobile deck mode
+    let touchX = null;
+    document.getElementById("deck-container").addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, {passive:true});
+    document.getElementById("deck-container").addEventListener("touchend", e => {
+      if (mode !== "deck" || touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 55) goTo(curSlide + (dx < 0 ? 1 : -1));
+    }, {passive:true});
+
+    // ======================== P01: PORTRAIT VERTICAL CALENDAR ========================
+    function heatCol(v) {
+      if (v === 0) return "rgba(148,163,184,0.14)";
+      if (v < 250) return "rgba(200,109,128,0.24)";
+      if (v < 500) return "rgba(200,109,128,0.46)";
+      if (v < 750) return "rgba(200,109,128,0.70)";
+      if (v < 950) return "rgba(182,78,102,0.86)";
+      return "rgba(160,54,80,0.96)";
+    }
+    (function renderP01() {
+      // 7 cols (Mon..Sun), 12 rows (weeks) -> perfect vertical fit for 380px portrait!
+      const startDow = 4; // 09-25 is Friday
+      const cell = 38, gap = 6, padL = 44, padT = 22;
+      const rows = Math.ceil((startDow + DAILY.length) / 7);
+      const W = padL + 7 * (cell + gap) + 4;
+      const H = padT + rows * (cell + gap) + 6;
+      const dows = ["一","二","三","四","五","六","日"];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      dows.forEach((d, c) => {
+        svg += `<text x="${padL + c*(cell+gap) + cell/2}" y="14" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d}</text>`;
+      });
+
+      const seenM = {};
+      DAILY.forEach((d, i) => {
+        const pos = startDow + i;
+        const r = Math.floor(pos / 7);
+        const c = pos % 7;
+        const m = d[0].slice(0, 2);
+        if (!seenM[m]) {
+          seenM[m] = true;
+          const lbl = m === "09" ? "9月" : (m === "10" ? "10月" : (m === "11" ? "11月" : "12月"));
+          svg += `<text x="${padL - 8}" y="${padT + r*(cell+gap) + cell/2 + 4}" text-anchor="end" font-size="12" font-weight="600" fill="var(--foreground)">${lbl}</text>`;
+        }
+        const x = padL + c*(cell+gap), y = padT + r*(cell+gap);
+        const key = KEY_DATES[d[0]];
+        svg += `<rect class="heat-cell" data-i="${i}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="8" fill="${heatCol(d[1])}" stroke="${key ? GOLD : 'var(--border)'}" stroke-width="${key ? 2.2 : 0.7}" />`;
+        const txtCol = d[1] >= 750 ? "#fff" : "var(--foreground)";
+        svg += `<text x="${x+cell/2}" y="${y+cell/2+4}" text-anchor="middle" font-size="12" pointer-events="none" fill="${txtCol}" opacity="${d[1]===0?0.4:0.92}">${parseInt(d[0].slice(3),10)}</text>`;
+      });
+      svg += `</svg>`;
+      const wrap = document.getElementById("p01-calendar");
+      wrap.innerHTML = svg;
+      const readout = document.getElementById("p01-day-readout");
+      wrap.querySelectorAll(".heat-cell").forEach(el => {
+        const show = () => {
+          const d = DAILY[+el.dataset.i];
+          const tag = KEY_DATES[d[0]] ? ` · <span class="gold-text font-semibold">${KEY_DATES[d[0]]}</span>` : "";
+          const callStr = d[6] ? ` · 通话 ${Math.round(d[6]/60)}m` : "";
+          readout.innerHTML = `<strong class="text-[var(--foreground)]">2026.${d[0].replace('-','.')}</strong>${tag}：共 <strong>${d[1]}</strong> 条（陈e ${d[2]} / 蛋挞 ${d[3]}）· 语音 ${d[4]} 条${callStr}`;
+        };
+        el.addEventListener("mouseenter", show);
+        el.addEventListener("click", show);
+      });
+    })();
+
+    // ======================== P02: DAILY TRAJECTORY ========================
+    function renderP02(metric) {
+      const W = 380, H = 185, pL = 38, pR = 10, pT = 20, pB = 26;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const vals = DAILY.map(d => metric === "total" ? d[1] : (metric === "voice" ? +(d[5]/60000).toFixed(1) : d[7]));
+      const maxY = metric === "total" ? 1300 : (metric === "voice" ? 45 : 65);
+      const ticks = metric === "total" ? [0, 600, 1200] : (metric === "voice" ? [0, 20, 40] : [0, 30, 60]);
+      const tIdx = DAILY.findIndex(d => d[0] === "11-18");
+      const bw = Math.max(2.4, pw / DAILY.length - 1.4);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      ticks.forEach(tk => {
+        const y = pT + ph - (tk / maxY) * ph;
+        svg += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${tk}</text>`;
+      });
+
+      const tx = pL + tIdx * (pw / DAILY.length);
+      svg += `<rect x="${tx}" y="${pT}" width="${W-pR-tx}" height="${ph}" fill="rgba(196,143,68,0.09)" />`;
+
+      DAILY.forEach((d, i) => {
+        const x = pL + i * (pw / DAILY.length) + 0.7;
+        if (metric === "total") {
+          const h1 = (d[2] / maxY) * ph, h2 = (d[3] / maxY) * ph;
+          svg += `<rect x="${x}" y="${pT+ph-h1}" width="${bw}" height="${h1}" fill="${BLUE}" opacity="0.88" />`;
+          svg += `<rect x="${x}" y="${pT+ph-h1-h2}" width="${bw}" height="${h2}" fill="${ROSE}" opacity="0.88" />`;
+        } else {
+          const bh = (vals[i] / maxY) * ph;
+          const col = i >= tIdx ? (metric === "sweet" ? GOLD : ROSE) : BLUE;
+          svg += `<rect x="${x}" y="${pT+ph-bh}" width="${bw}" height="${bh}" fill="${col}" opacity="0.9" rx="1" />`;
+        }
+        svg += `<rect class="p2-h" data-i="${i}" x="${x-0.5}" y="${pT}" width="${bw+1}" height="${ph}" fill="transparent" style="cursor:pointer" />`;
+      });
+
+      svg += `<line x1="${tx}" y1="${pT-2}" x2="${tx}" y2="${pT+ph}" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="3,2" />`;
+      svg += `<text x="${tx-4}" y="${pT+10}" text-anchor="end" font-size="12" font-weight="600" fill="${GOLD}">11.18</text>`;
+
+      ["09-25","10-14","11-01","11-18","12-08"].forEach(dt => {
+        const i = DAILY.findIndex(r => r[0] === dt);
+        const x = pL + i * (pw / DAILY.length);
+        svg += `<text x="${x}" y="${H-6}" text-anchor="${dt==='09-25'?'start':(dt==='12-08'?'end':'middle')}" font-size="12" fill="${dt==='11-18'?GOLD:'var(--muted-foreground)'}">${dt.replace('-','.')}</text>`;
+      });
+      svg += `</svg>`;
+      const wrap = document.getElementById("p02-chart");
+      wrap.innerHTML = svg;
+      wrap.querySelectorAll(".p2-h").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          const d = DAILY[+el.dataset.i];
+          showTip(e, `<strong>2026.${d[0]}</strong><br/>消息：${d[1]} 条（陈e ${d[2]} / 蛋挞 ${d[3]}）<br/>语音：${(d[5]/60000).toFixed(1)} 分 · 甜词：${d[7]} 条`);
+        });
+        el.addEventListener("mousemove", moveTip);
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+    renderP02("total");
+    document.querySelectorAll(".dm-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".dm-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderP02(b.dataset.dm);
+    }));
+
+    // ======================== P03 & P04: TWO-PART TIMELINE ========================
+    const M_PART1 = [
+      {d:"09.25", t:"「哇四个字」与汤圆、蒜瓣晚安", s:"22:10 加好友当晚互换珍藏表情包，零点前两只小宠互道晚安。"},
+      {d:"09.29", t:"单日跃升 347 条，聊起女团与下班", s:"聊 Karina 与下班倒计时，节奏瞬间热络起来。"},
+      {d:"10.03", t:"连续 67 天不断联 & 首次“我给你点”", s:"单日 231 vs 231 条精准打平，当晚陈e 第一次问“你想吃什么我给你点”。"},
+      {d:"10.06", t:"第一次「想你」与第一次点外卖到网吧", s:"蛋挞发来第一句含“想你”的消息；陈e 说“我给你点到网吧！”"},
+      {d:"10.12", t:"34 分钟极速送达的固体杨枝甘露", s:"22:05 蛋挞语音刚说完想吃茶百道，22:39 美团外卖已发出。"},
+      {d:"10.13", t:"十一天精准打平：2,923 vs 2,923", s:"10/03–10/13 双方发出消息数竟然一条不差。"},
+      {d:"10.14", t:"全期最高峰 1,243 条 & 「完全体」爆发", s:"378 条语音 + “完全xxx”单日 62 次，语言彻底同频。"},
+      {d:"10.21", t:"「跟你在一起完全不焦虑啊」", s:"陈e 卸下防备的真情流露；10/25 解锁首通 30 秒电话。"},
+      {d:"11.06", t:"55 个连续「哈」& 蛋挞主动开聊三连反超", s:"11/02–11/16 连续三周蛋挞主动开启对话次数全面反超陈e。"}
+    ];
+    const M_PART2 = [
+      {d:"11.18", t:"信长焼き鸟屋捧花相见 · 正式在一起 ★", s:"拿花、第一个 Gucci、喜极而泣、互开半年朋友圈：“最高调之人就是我”。", star:true},
+      {d:"11.19", t:"官宣次日 1,223 条 & 617 条语音纪录", s:"零点得物两份小惊喜，深夜一句“就是会在一起很久很久啊”。"},
+      {d:"11.20", t:"「想练成你喜欢的样子」& 32.9s 最长语音", s:"00:16 蛋挞发出全期最长语音；晚间直球表白不断。"},
+      {d:"11.21", t:"零点报时「第四天了」& 首通 20 分钟电话", s:"00:31 接通 20 分 29 秒电话，白天线下约会手机安静下来。"},
+      {d:"11.22", t:"第一次骄傲地叫出「女朋友」", s:"“这几天真想碰到个陌生人就给他看我女朋友。”"},
+      {d:"11.23", t:"「第五天也很喜欢你」「我也喜欢你呀」", s:"凌晨双向告白，下午解锁“宝贝”与“亲亲”；11.24 收到首笔 520。"},
+      {d:"11.30", t:"再度冲上 1,236 条单日次高峰", s:"11.29 线下约会仅 77 条，次日开启连环热聊。"},
+      {d:"12.01", t:"连续三晚 1.5 小时午夜电话电台 ★", s:"12/01（1:31:36 纪录）、12/02（1:24:55）、12/03（1:25:39）。", star:true},
+      {d:"12.08", t:"热恋满 20 天 · 凌晨又通 1 小时电话 ★", s:"01:06 接通 1:00:38 电话，41,397 条记录写下最好的序章。", star:true}
+    ];
+    function renderTimeline(id, list) {
+      document.getElementById(id).innerHTML = list.map(m => `
+        <div class="flex gap-2.5 items-start ${m.star ? 'rounded-xl p-2.5 border' : 'px-1 py-0.5'}" style="${m.star ? 'border-color:rgba(196,143,68,0.5);background:rgba(196,143,68,0.08)' : ''}">
+          <span class="num-serif text-xs font-semibold shrink-0 w-10 pt-0.5 ${m.star ? 'gold-text' : 'rose-text'}">${m.d}</span>
+          <div class="border-l border-[var(--border)] pl-2.5 min-w-0">
+            <div class="serif text-[13px] font-semibold leading-snug">${m.t}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed mt-0.5">${m.s}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderTimeline("p03-timeline", M_PART1);
+    renderTimeline("p04-timeline", M_PART2);
+
+    // ======================== P05: BEFORE VS AFTER ========================
+    (function renderP05() {
+      const items = [
+        {k:"日均消息量", pre:"487 条/天", post:"732 条/天", d:"+50.3%", c:ROSE},
+        {k:"「宝宝 / 宝贝」日均", pre:"0.24 次/天", post:"15.1 次/天", d:"63× 暴涨", c:GOLD},
+        {k:"「想你」日均", pre:"0.40 次/天", post:"2.45 次/天", d:"6.1× 飙升", c:ROSE},
+        {k:"累计接通电话", pre:"2分15秒 (2通)", post:"7小时28分 (9通)", d:"199× 飞跃", c:GOLD},
+        {k:"陈e 秒回中位数", pre:"17 秒 (76.0%)", post:"13 秒 (80.6%)", d:"快了 4 秒", c:BLUE},
+        {k:"蛋挞 秒回中位数", pre:"13 秒 (79.3%)", post:"11 秒 (80.4%)", d:"快了 2 秒", c:ROSE}
+      ];
+      document.getElementById("p05-compare").innerHTML = items.map(r => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">${r.k}</div>
+            <div class="text-xs tabular mt-0.5"><span class="text-[var(--muted-foreground)]">${r.pre}</span> <span class="mx-1">→</span> <strong class="text-sm text-[var(--foreground)]">${r.post}</strong></div>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full" style="color:${r.c};background:${r.c}1c">${r.d}</span>
+        </div>
+      `).join("");
+    })();
+
+    // ======================== P06: DAILY SHARING BARS ========================
+    (function renderP06() {
+      const cats = [
+        {n:"文字与引用", me:10945, her:12158},
+        {n:"语音消息", me:7444, her:4957},
+        {n:"表情包", me:2198, her:1563},
+        {n:"图片", me:906, her:543},
+        {n:"视频", me:117, her:113},
+        {n:"卡片分享", me:36, her:204}
+      ];
+      const maxV = 13000, W = 380, rH = 44, pL = 74, pR = 54;
+      const H = cats.length * rH + 6, bw = W - pL - pR;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      cats.forEach((c, i) => {
+        const y = i * rH + 4;
+        const w1 = Math.max(4, c.me / maxV * bw), w2 = Math.max(4, c.her / maxV * bw);
+        svg += `<text x="${pL-8}" y="${y+20}" text-anchor="end" font-size="12" fill="var(--foreground)">${c.n}</text>`;
+        svg += `<rect x="${pL}" y="${y+3}" width="${w1}" height="12" rx="3" fill="${BLUE}" opacity="0.9" />`;
+        svg += `<text x="${pL+w1+5}" y="${y+13}" font-size="12" fill="${BLUE}">${c.me.toLocaleString()}</text>`;
+        svg += `<rect x="${pL}" y="${y+18}" width="${w2}" height="12" rx="3" fill="${ROSE}" opacity="0.9" />`;
+        svg += `<text x="${pL+w2+5}" y="${y+28}" font-size="12" fill="${ROSE}">${c.her.toLocaleString()}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("p06-bars").innerHTML = svg;
+    })();
+
+    // ======================== P07: PEAK PHOTO DAYS ========================
+    (function renderP07() {
+      const days = [
+        {d:"11.19（官宣次日）", v:55},
+        {d:"12.05（约会日）", v:50},
+        {d:"11.27（日常分享）", v:41},
+        {d:"10.14（聊天峰值）", v:39},
+        {d:"11.30（热恋高光）", v:39}
+      ];
+      document.getElementById("p07-photo-days").innerHTML = days.map(x => `
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-32 shrink-0 text-[var(--muted-foreground)]">${x.d}</span>
+          <div class="flex-1 h-2 rounded-full bg-[var(--border)] overflow-hidden">
+            <div style="width:${(x.v/55*100).toFixed(0)}%;background:${ROSE}" class="h-full rounded-full"></div>
+          </div>
+          <span class="w-10 text-right tabular font-medium">${x.v} 张</span>
+        </div>
+      `).join("");
+    })();
+
+    // ======================== P09: NICKNAMES LINE CHART ========================
+    (function renderP09() {
+      const wks = WEEKLY.slice(1); // 09.28..12.07
+      const W = 380, H = 225, pL = 38, pR = 14, pT = 26, pB = 28;
+      const pw = W - pL - pR, ph = H - pT - pB, maxY = 48;
+      const xp = i => pL + (i / (wks.length - 1)) * pw;
+      const yp = v => pT + ph - (v / maxY) * ph;
+      const series = [
+        {n:"宝宝", c:GOLD, w:2.6, v:wks.map(x => +(x.baobao/x.text_all*1000).toFixed(1))},
+        {n:"想你", c:ROSE, w:2.0, v:wks.map(x => +(x.xiangni/x.text_all*1000).toFixed(1))},
+        {n:"宝贝", c:BLUE, w:1.9, v:wks.map(x => +(x.baobei/x.text_all*1000).toFixed(1))},
+        {n:"喜爱", c:"#9B72AA", w:1.6, d:"4,3", v:wks.map(x => +(x.xihuanni/x.text_all*1000).toFixed(1))}
+      ];
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      [0, 15, 30, 45].forEach(tk => {
+        svg += `<line x1="${pL}" y1="${yp(tk)}" x2="${W-pR}" y2="${yp(tk)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pL-5}" y="${yp(tk)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${tk}‰</text>`;
+      });
+      const tx = xp(7); // 11.16 week
+      svg += `<rect x="${tx}" y="${pT}" width="${W-pR-tx}" height="${ph}" fill="rgba(196,143,68,0.09)" />`;
+      svg += `<line x1="${tx}" y1="${pT}" x2="${tx}" y2="${pT+ph}" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="3,2" />`;
+      svg += `<text x="${tx-4}" y="${pT+13}" text-anchor="end" font-size="12" font-weight="600" fill="${GOLD}">11.18 在一起</text>`;
+
+      // Compact legend
+      let lx = pL;
+      series.forEach(s => {
+        svg += `<line x1="${lx}" y1="11" x2="${lx+12}" y2="11" stroke="${s.c}" stroke-width="${s.w}" ${s.d?`stroke-dasharray="${s.d}"`:''} />`;
+        svg += `<text x="${lx+16}" y="15" font-size="12" fill="var(--foreground)">${s.n}</text>`;
+        lx += 74;
+      });
+      series.forEach(s => {
+        svg += `<polyline fill="none" stroke="${s.c}" stroke-width="${s.w}" ${s.d?`stroke-dasharray="${s.d}"`:''} points="${s.v.map((v,i)=>`${xp(i)},${yp(v)}`).join(' ')}" />`;
+        s.v.forEach((v, i) => {
+          svg += `<circle cx="${xp(i)}" cy="${yp(v)}" r="2.8" fill="${s.c}" />`;
+          if (s.n === "宝宝" && i >= 7) {
+            svg += `<text x="${xp(i)}" y="${yp(v)-8}" text-anchor="middle" font-size="12" font-weight="600" fill="${GOLD}">${v}</text>`;
+          }
+        });
+      });
+      [0, 3, 7, 10].forEach(i => {
+        svg += `<text x="${xp(i)}" y="${H-8}" text-anchor="${i===0?'start':(i===10?'end':'middle')}" font-size="12" fill="${i===7?GOLD:'var(--muted-foreground)'}">${wks[i].week}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("p09-nicknames").innerHTML = svg;
+    })();
+
+    // ======================== P10: SMALL MULTIPLES (2x3) ========================
+    (function renderP10() {
+      const wks = WEEKLY.slice(1);
+      const specs = [
+        {t:"「完全」", mk:"wq_me", hk:"wq_her", m:278, h:284},
+        {t:"「ok」", mk:"ok_me", hk:"ok_her", m:216, h:65},
+        {t:"「我去」", mk:"woqu_me", hk:"woqu_her", m:37, h:188},
+        {t:"「笑死」", mk:"xiaosi_me", hk:"xiaosi_her", m:31, h:102},
+        {t:"「lets go」", mk:"letsgo_me", hk:"letsgo_her", m:97, h:15}
+      ];
+      const html = specs.map(sp => {
+        const mv = wks.map(w => +(w[sp.mk]/w.text_me*1000).toFixed(1));
+        const hv = wks.map(w => +(w[sp.hk]/w.text_her*1000).toFixed(1));
+        const mx = Math.max(...mv, ...hv, 10) * 1.15;
+        const W = 175, H = 92, pL = 26, pR = 6, pT = 8, pB = 18;
+        const pw = W-pL-pR, ph = H-pT-pB;
+        const xp = i => pL + (i/(wks.length-1))*pw;
+        const yp = v => pT + ph - (v/mx)*ph;
+        const tx = xp(7), topT = Math.round(mx/1.15);
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5">
+            <div class="flex justify-between items-baseline text-xs mb-1">
+              <span class="serif font-semibold">${sp.t}</span>
+              <span class="tabular text-[var(--muted-foreground)]"><span class="blue-text">${sp.m}</span>/<span class="rose-text">${sp.h}</span></span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" class="w-full">
+              <line x1="${pL}" y1="${yp(0)}" x2="${W-pR}" y2="${yp(0)}" stroke="var(--border)" />
+              <line x1="${tx}" y1="${pT}" x2="${tx}" y2="${pT+ph}" stroke="${GOLD}" stroke-dasharray="2,2" opacity="0.7" />
+              <text x="${pL-4}" y="${yp(topT)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${topT}</text>
+              <polyline fill="none" stroke="${BLUE}" stroke-width="1.8" points="${mv.map((v,i)=>`${xp(i)},${yp(v)}`).join(' ')}" />
+              <polyline fill="none" stroke="${ROSE}" stroke-width="1.8" stroke-dasharray="3.5,2" points="${hv.map((v,i)=>`${xp(i)},${yp(v)}`).join(' ')}" />
+              <text x="${pL}" y="${H-3}" font-size="12" fill="var(--muted-foreground)">9月</text>
+              <text x="${W-pR}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">12月</text>
+            </svg>
+          </div>
+        `;
+      });
+      html.push(`
+        <div class="rounded-xl border p-2.5 flex flex-col justify-between" style="border-color:rgba(200,109,128,0.45);background:rgba(200,109,128,0.08)">
+          <div class="serif font-semibold text-sm rose-text">双向奔赴彩蛋</div>
+          <div class="text-xs tabular space-y-1 my-1">
+            <div>喜欢：<strong class="blue-text">93</strong> vs <strong class="rose-text">90</strong></div>
+            <div>可爱：<strong class="blue-text">30</strong> vs <strong class="rose-text">30</strong></div>
+            <div>好看：<strong class="blue-text">31</strong> vs <strong class="rose-text">30</strong></div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">几乎一字不差。</div>
+        </div>
+      `);
+      document.getElementById("p10-multiples").innerHTML = html.join("");
+    })();
+
+    // ======================== P11: PRIVATE DICTIONARY ========================
+    (function renderP11() {
+      const items = [
+        {w:"宝宝", m:271, h:16, q:"11.18 假装打错字，之后 20 天喊了 274 次。"},
+        {w:"完全", m:278, h:284, q:"“完全美丽”“完全靠谱”——默契同化前缀。"},
+        {w:"哈哈", m:613, h:1089, q:"陈e 最长 25 哈，蛋挞最高连打 55 个哈。"},
+        {w:"想你", m:63, h:8, q:"在一起后日均飙升 6 倍的直球日常。"},
+        {w:"没事", m:79, h:40, q:"“没事宝宝”“别哭”——最稳的兜底担当。"},
+        {w:"汤圆&蒜瓣", m:44, h:46, q:"第一晚就互道晚安的两位重量级功臣。"}
+      ];
+      document.getElementById("p11-dict").innerHTML = items.map(it => {
+        const tot = it.m + it.h, pm = (it.m/tot*100).toFixed(0);
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex justify-between items-baseline">
+                <span class="serif font-semibold text-sm">${it.w}</span>
+                <span class="text-xs tabular text-[var(--muted-foreground)]">${tot}</span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden flex mt-1.5 bg-[var(--border)]">
+                <div style="width:${pm}%;background:${BLUE}"></div>
+                <div style="width:${100-pm}%;background:${ROSE}"></div>
+              </div>
+              <div class="flex justify-between text-xs tabular mt-1">
+                <span class="blue-text">${it.m}</span>
+                <span class="rose-text">${it.h}</span>
+              </div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">${it.q}</div>
+          </div>
+        `;
+      }).join("");
+    })();
+
+    // ======================== P12: DONUTS & SESSIONS ========================
+    (function renderP12() {
+      function donut(title, m, h) {
+        const pct = (m/(m+h)*100).toFixed(1), r = 34, c = 2*Math.PI*r, dm = m/(m+h)*c;
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-center">
+            <div class="text-xs font-medium mb-1">${title}</div>
+            <svg viewBox="0 0 90 90" class="w-24 h-24 mx-auto">
+              <circle cx="45" cy="45" r="${r}" fill="none" stroke="${ROSE}" stroke-width="9" opacity="0.88" />
+              <circle cx="45" cy="45" r="${r}" fill="none" stroke="${BLUE}" stroke-width="9" stroke-dasharray="${dm} ${c}" transform="rotate(-90 45 45)" />
+              <text x="45" y="44" text-anchor="middle" font-size="14" font-weight="600" fill="var(--foreground)" class="num-serif">${pct}%</text>
+              <text x="45" y="57" text-anchor="middle" font-size="12" fill="${BLUE}">陈e</text>
+            </svg>
+            <div class="text-xs tabular text-[var(--muted-foreground)] mt-1">陈e ${m} · 蛋挞 ${h}</div>
+          </div>
+        `;
+      }
+      document.getElementById("p12-donuts").innerHTML = donut("每天第一条消息", 49, 23) + donut("每天最后一条消息", 46, 26);
+
+      const wks = WEEKLY.slice(1);
+      const W = 380, H = 160, pL = 34, pR = 10, pT = 20, pB = 26;
+      const pw = W-pL-pR, ph = H-pT-pB, mx = 165;
+      const xp = i => pL + (i/(wks.length-1))*pw, yp = v => pT + ph - (v/mx)*ph;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      [0, 80, 160].forEach(tk => {
+        svg += `<line x1="${pL}" y1="${yp(tk)}" x2="${W-pR}" y2="${yp(tk)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pL-5}" y="${yp(tk)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${tk}</text>`;
+      });
+      svg += `<rect x="${xp(5)-6}" y="${pT}" width="${xp(7)-xp(5)+12}" height="${ph}" fill="rgba(200,109,128,0.11)" rx="4" />`;
+      svg += `<text x="${xp(6)}" y="${pT+13}" text-anchor="middle" font-size="12" font-weight="600" fill="${ROSE}">告白前三周：蛋挞反超</text>`;
+      svg += `<polyline fill="none" stroke="${BLUE}" stroke-width="2" points="${wks.map((w,i)=>`${xp(i)},${yp(w.sess_me)}`).join(' ')}" />`;
+      svg += `<polyline fill="none" stroke="${ROSE}" stroke-width="2" stroke-dasharray="4,2.5" points="${wks.map((w,i)=>`${xp(i)},${yp(w.sess_her)}`).join(' ')}" />`;
+      wks.forEach((w, i) => {
+        svg += `<circle cx="${xp(i)}" cy="${yp(w.sess_me)}" r="2.6" fill="${BLUE}" />`;
+        svg += `<circle cx="${xp(i)}" cy="${yp(w.sess_her)}" r="2.6" fill="${ROSE}" />`;
+      });
+      [0, 3, 7, 10].forEach(i => {
+        svg += `<text x="${xp(i)}" y="${H-6}" text-anchor="${i===0?'start':(i===10?'end':'middle')}" font-size="12" fill="var(--muted-foreground)">${wks[i].week}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("p12-sessions").innerHTML = svg;
+    })();
+
+    // ======================== P13: 24H & CALLS ========================
+    (function renderP13() {
+      // 24h bar
+      const W = 380, H = 120, pL = 34, pR = 8, pT = 10, pB = 22;
+      const pw = W-pL-pR, ph = H-pT-pB, mx = 3800, bw = pw/24 - 3;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      svg += `<rect x="${pL}" y="${pT}" width="${2*pw/24}" height="${ph}" fill="rgba(200,109,128,0.09)" />`;
+      svg += `<rect x="${pL+22*pw/24}" y="${pT}" width="${2*pw/24}" height="${ph}" fill="rgba(200,109,128,0.09)" />`;
+      [0, 1800, 3600].forEach(tk => {
+        const y = pT + ph - (tk/mx)*ph;
+        svg += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="var(--border)" stroke-dasharray="2,2" />`;
+        svg += `<text x="${pL-4}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${tk===0?'0':(tk/1000).toFixed(1)+'k'}</text>`;
+      });
+      HOURLY.forEach((r, i) => {
+        const x = pL + i*(pw/24) + 1.5;
+        const h1 = (r[1]/mx)*ph, h2 = (r[2]/mx)*ph;
+        svg += `<rect x="${x}" y="${pT+ph-h1}" width="${bw}" height="${h1}" fill="${BLUE}" opacity="0.88" />`;
+        svg += `<rect x="${x}" y="${pT+ph-h1-h2}" width="${bw}" height="${h2}" fill="${ROSE}" opacity="0.88" />`;
+        if ([0, 6, 12, 17, 22].includes(i)) {
+          svg += `<text x="${x+bw/2}" y="${H-5}" text-anchor="middle" font-size="12" fill="${(i===17||i===22||i===0)?ROSE:'var(--muted-foreground)'}">${i}h</text>`;
+        }
+      });
+      svg += `</svg>`;
+      document.getElementById("p13-hourly").innerHTML = svg;
+
+      // Calls bar
+      const CW = 380, CH = 165, cpL = 32, cpR = 8, cpT = 20, cpB = 26;
+      const cpw = CW-cpL-cpR, cph = CH-cpT-cpB, step = cpw/CALLS.length, cbw = step*0.62;
+      let csvg = `<svg viewBox="0 0 ${CW} ${CH}" class="w-full">`;
+      [0, 45, 90].forEach(m => {
+        const y = cpT + cph - (m/100)*cph;
+        csvg += `<line x1="${cpL}" y1="${y}" x2="${CW-cpR}" y2="${y}" stroke="var(--border)" stroke-dasharray="2,2" />`;
+        csvg += `<text x="${cpL-4}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${m}m</text>`;
+      });
+      const dx = cpL + 2*step;
+      csvg += `<line x1="${dx}" y1="${cpT}" x2="${dx}" y2="${cpT+cph}" stroke="${GOLD}" stroke-dasharray="3,2" stroke-width="1.3" />`;
+      CALLS.forEach((c, i) => {
+        const mins = c.s / 60, bh = Math.max(4, (mins/100)*cph);
+        const cx = cpL + i*step + step/2, x = cx - cbw/2, y = cpT + cph - bh;
+        const fill = c.pk ? GOLD : (c.p ? ROSE : BLUE);
+        csvg += `<rect x="${x}" y="${y}" width="${cbw}" height="${bh}" rx="3.5" fill="${fill}" opacity="0.9" />`;
+        if (i === 0 || i === 2 || i === 5 || i >= 7) {
+          csvg += `<text x="${cx}" y="${y-5}" text-anchor="middle" font-size="12" fill="${c.pk?GOLD:'var(--foreground)'}">${c.l}</text>`;
+        }
+        if (i % 2 === 0 || i === CALLS.length - 1) {
+          csvg += `<text x="${cx}" y="${CH-6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${c.d}</text>`;
+        }
+      });
+      csvg += `</svg>`;
+      document.getElementById("p13-calls").innerHTML = csvg;
+    })();
+
+    // ======================== P14: REPLY & RECOVERY ========================
+    (function renderP14() {
+      const bars = [
+        {l:"陈e · 在一起前", v:17, pct:"76.0%", c:BLUE, op:0.5},
+        {l:"陈e · 在一起后", v:13, pct:"80.6%", c:BLUE, op:0.95},
+        {l:"蛋挞 · 在一起前", v:13, pct:"79.3%", c:ROSE, op:0.5},
+        {l:"蛋挞 · 在一起后", v:11, pct:"80.4%", c:ROSE, op:0.95}
+      ];
+      document.getElementById("p14-reply").innerHTML = bars.map(b => `
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between tabular">
+            <span>${b.l}</span>
+            <span><strong>${b.v} 秒</strong> <span class="text-[var(--muted-foreground)]">(≤1分: ${b.pct})</span></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+            <div style="width:${(b.v/20*100).toFixed(0)}%;background:${b.c};opacity:${b.op}" class="h-full rounded-full"></div>
+          </div>
+        </div>
+      `).join("");
+
+      const W = 380, H = 175, pL = 38, pR = 12, pT = 14, pB = 26;
+      const pw = W-pL-pR, ph = H-pT-pB;
+      const xp = m => pL + (m/360)*pw, yp = p => pT + ph - (p/100)*ph;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full">`;
+      [0, 50, 100].forEach(tk => {
+        svg += `<line x1="${pL}" y1="${yp(tk)}" x2="${W-pR}" y2="${yp(tk)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pL-5}" y="${yp(tk)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${tk}%</text>`;
+      });
+      const pts = RECOVERY.map(r => `${xp(r.m)},${yp(r.p)}`).join(" ");
+      svg += `<polygon points="${xp(0)},${yp(0)} ${pts} ${xp(360)},${yp(0)}" fill="${ROSE}" opacity="0.14" />`;
+      svg += `<polyline fill="none" stroke="${ROSE}" stroke-width="2.2" points="${pts}" />`;
+      const mx = xp(14.5), my = yp(50);
+      svg += `<line x1="${mx}" y1="${my}" x2="${mx}" y2="${yp(0)}" stroke="${GOLD}" stroke-dasharray="3,2" />`;
+      svg += `<circle cx="${mx}" cy="${my}" r="4" fill="${GOLD}" />`;
+      svg += `<text x="${mx+8}" y="${my+4}" font-size="12" font-weight="600" fill="${GOLD}">中位 14.5 分钟重展笑颜</text>`;
+      [0, 60, 180, 360].forEach(m => {
+        svg += `<text x="${xp(m)}" y="${H-6}" text-anchor="${m===0?'start':(m===360?'end':'middle')}" font-size="12" fill="var(--muted-foreground)">${m===0?'0':(m/60)+'小时'}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("p14-recovery").innerHTML = svg;
+    })();
+
+    // ======================== P15: FOOD PREFERENCE BARS ========================
+    (function renderP15() {
+      const foods = [
+        {n:"甜品 / 冰淇淋 / 蛋糕", v:84, me:35, her:49},
+        {n:"奶茶（茶百道/霸王茶姬）", v:48, me:22, her:26},
+        {n:"炸鸡 / 汉堡 / 鸡公煲", v:48, me:24, her:24},
+        {n:"火锅 / 麻辣烫", v:43, me:22, her:21},
+        {n:"水果 / 零食", v:42, me:18, her:24},
+        {n:"咖啡（瑞幸/库迪）", v:26, me:11, her:15}
+      ];
+      document.getElementById("p15-foods").innerHTML = foods.map(f => {
+        const wMe = (f.me / 84 * 100).toFixed(1), wHer = (f.her / 84 * 100).toFixed(1);
+        return `
+          <div class="space-y-0.5 text-xs">
+            <div class="flex justify-between tabular">
+              <span>${f.n}</span>
+              <span class="text-[var(--muted-foreground)]">${f.v} 次</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden flex">
+              <div style="width:${wMe}%;background:${BLUE}"></div>
+              <div style="width:${wHer}%;background:${ROSE}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    })();
+
+    // ======================== P16: TRANSFERS TIMELINE ========================
+    (function renderP16() {
+      const txs = [
+        {d:"10.15–11.07", t:"在一起前 · 客气 AA 与小额往来", s:"¥26.05、¥186 互相退回；11.07 蛋挞收下 ¥100；11.10 红包「培训快乐」。", col:"var(--border)"},
+        {d:"11.24 & 11.30", t:"双连 520 · 热恋模式正式开启", s:"陈e 接连发出两笔 ¥520.00（蛋挞收下），11.26 蛋挞贴心回转 ¥30。", col:ROSE},
+        {d:"12.02（名场面）", t:"13.14 → 1,314 → 131.40 三连招", s:"15:46 先发 ¥13.14（收）→ 4分钟后霸气发 ¥1,314（舍不得收）→ 2分钟后折中 ¥131.40（次日收）。", col:GOLD, hl:true},
+        {d:"12.05", t:"单日三笔投喂 + 双 520", s:"11:58 ¥520、19:31 ¥160、22:52 ¥520，全部收下。", col:ROSE},
+        {d:"12.07（心疼拉扯）", t:"520 被退还 → 2 分钟改发 131.40 秒收", s:"01:28 陈e 发 ¥520，10:51 蛋挞退还，10:53 改发 ¥131.40，1 分钟收下；12.08 再转 ¥59.90。", col:GOLD, hl:true}
+      ];
+      document.getElementById("p16-transfers").innerHTML = txs.map(x => `
+        <div class="rounded-xl border px-3 py-2.5" style="border-color:${x.col};background:${x.hl ? 'rgba(196,143,68,0.08)' : 'var(--background)'}">
+          <div class="flex justify-between items-baseline">
+            <span class="serif font-semibold">${x.t}</span>
+            <span class="tabular text-[var(--muted-foreground)] shrink-0 ml-2">${x.d}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${x.s}</div>
+        </div>
+      `).join("");
+    })();
+
+    // ======================== P17: SHARE UNIVERSE ========================
+    (function renderP17() {
+      const items = [
+        {n:"微信视频号（蛋挞专属安利机）", v:163, me:0, her:163},
+        {n:"美团/京东外卖、买药与团购", v:15, me:15, her:0},
+        {n:"B站 / 小红书（扒舞 & 攻略）", v:10, me:2, her:8},
+        {n:"游戏 / 音乐 / 打车 / 惊喜礼品", v:11, me:10, her:1}
+      ];
+      document.getElementById("p17-shares").innerHTML = items.map(it => {
+        const wMe = (it.me / 163 * 100).toFixed(1), wHer = (it.her / 163 * 100).toFixed(1);
+        return `
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between tabular">
+              <span>${it.n}</span>
+              <span class="font-medium">${it.v} 条</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden flex">
+              <div style="width:${wMe}%;background:${BLUE}"></div>
+              <div style="width:${wHer}%;background:${ROSE}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    })();
+
+    // ======================== P18: WORD CLOUD ========================
+    (function renderP18() {
+      const WORDS = [
+        {w:"哈哈",t:1702,m:613,h:1089},{w:"完全",t:562,m:278,h:284},{w:"宝宝",t:287,m:271,h:16},
+        {w:"ok",t:281,m:216,h:65},{w:"我去",t:225,m:37,h:188},{w:"喜欢",t:183,m:93,h:90},
+        {w:"笑死",t:133,m:31,h:102},{w:"没事",t:119,m:79,h:40},{w:"lets go",t:112,m:97,h:15},
+        {w:"下班",t:86,m:33,h:53},{w:"吃饭",t:76,m:22,h:54},{w:"回家",t:73,m:46,h:27},
+        {w:"睡觉",t:72,m:28,h:44},{w:"想你",t:71,m:63,h:8},{w:"好吃",t:65,m:21,h:44},
+        {w:"蒜瓣",t:62,m:28,h:34},{w:"好看",t:61,m:31,h:30},{w:"可爱",t:60,m:30,h:30},
+        {w:"打瓦",t:57,m:30,h:27},{w:"帅",t:52,m:13,h:39},{w:"嗯呢",t:51,m:6,h:45},
+        {w:"开心",t:47,m:31,h:16},{w:"加油",t:47,m:32,h:15},{w:"排练",t:34,m:17,h:17},
+        {w:"外卖",t:31,m:12,h:19},{w:"早睡",t:30,m:17,h:13},{w:"宝贝",t:30,m:26,h:4},
+        {w:"到家",t:29,m:24,h:5},{w:"汤圆",t:28,m:16,h:12},{w:"跳舞",t:28,m:10,h:18},
+        {w:"辛苦",t:25,m:19,h:6},{w:"健身",t:23,m:11,h:12},{w:"肯恰那",t:16,m:16,h:0}
+      ];
+      const pal = [ROSE, BLUE, GOLD, "#8E6C88", "#6C8474"];
+      const minC = 16, maxC = 1702;
+      const ord = [...WORDS].sort((a,b) => (b.w.charCodeAt(0)*11%31) - (a.w.charCodeAt(0)*11%31));
+      const wrap = document.getElementById("p18-cloud");
+      wrap.innerHTML = ord.map((x, idx) => {
+        const r = (Math.log(x.t) - Math.log(minC)) / (Math.log(maxC) - Math.log(minC));
+        const sz = Math.round(13 + r * 20);
+        const col = x.m > x.h * 1.4 ? BLUE : (x.h > x.m * 1.4 ? ROSE : (x.w==="宝宝"||x.w==="完全" ? GOLD : pal[idx%pal.length]));
+        return `<span class="word-chip serif" data-w="${x.w}" style="font-size:${sz}px;font-weight:${r>0.5?600:400};color:${col}">${x.w}</span>`;
+      }).join("");
+      const insp = document.getElementById("p18-inspector");
+      wrap.querySelectorAll(".word-chip").forEach(el => {
+        el.addEventListener("click", () => {
+          const x = WORDS.find(i => i.w === el.dataset.w);
+          insp.innerHTML = `<strong class="serif text-[var(--foreground)]">「${x.w}」</strong> 共 <strong>${x.t}</strong> 条 · <span class="blue-text">陈e ${x.m}</span> / <span class="rose-text">蛋挞 ${x.h}</span>`;
+        });
+      });
+    })();
+
+    // Initialize in Deck mode
+    syncView();
+  </script>
+</body>
+</html>
